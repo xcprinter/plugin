@@ -16,6 +16,7 @@ export default class {
     this.filteredDevices = []
     this.blockedDevices = ['未知或不支持的设备', '未知设备']
     this.connectedDevice = {}
+    this.writableService = ['0000-1000-8000-00805F9B34FB']
     this.objectId = Math.random()
     this.enabled = true
     if (api.getDeviceInfo().platform === 'android') {

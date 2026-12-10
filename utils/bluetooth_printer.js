@@ -132,7 +132,7 @@ export default class extends Bluetooth {
     this.api.getBLEDeviceServices({
       deviceId,
       success: res => {
-        let availableServices = res.services.filter(service => service.isPrimary && service.uuid.toLowerCase().startsWith('0000ff00'))
+        let availableServices = res.services.filter(service => service.isPrimary && this.writableService.includes(service.uuid))
 
         if (availableServices.length === 0) {
           console.debug('特征值没符合条件的，列出所有服务：')
@@ -140,11 +140,7 @@ export default class extends Bluetooth {
             console.debug(service)
           })
           console.debug('==' * 20)
-          availableServices = res.services.filter(service => service.isPrimary && service.uuid.toLowerCase().startsWith('0000'))
-        }
-
-        if (availableServices.length === 0) {
-          availableServices = res.services.filter(service => service.isPrimary && service.uuid.endsWith('0000-1000-8000-00805F9B34FB'))
+          availableServices = res.services.filter(service => service.isPrimary)
         }
 
         const servicesLength = availableServices.length
